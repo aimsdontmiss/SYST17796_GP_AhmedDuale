@@ -18,7 +18,7 @@ public class BjGame extends Game {
         super(givenName);
 
         this.player = initPlayer();
-        super.setPlayers(new ArrayList<>(List.of((Player) this.player)));
+        super.setPlayers(new ArrayList<>(List.of(this.player)));
 
         this.player.getHand().getFirst().addCard(deck.draw());
         this.player.getHand().getFirst().addCard(deck.draw());
@@ -33,15 +33,15 @@ public class BjGame extends Game {
                 )
         );
 
-        return new BjPlayer(playerName, bet);
+        return new BjPlayer(playerName, bet, deck);
     }
 
     public Player getDealer() {
         return new BjDealer();
     }
 
-    public Player getPlayer() {
-        return this.getPlayers().getFirst();
+    public BjPlayer getPlayer() {
+        return player;
     }
 
     public int gameMenu() {
@@ -64,7 +64,7 @@ public class BjGame extends Game {
 
     @Override
     public void play() {
-
+        this.getPlayer().play();
     }
 
     @Override

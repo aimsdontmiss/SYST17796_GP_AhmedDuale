@@ -23,12 +23,7 @@ public class Main {
             System.out.println(player.toString());
         }
 
-        game.gameMenu();
 
-//        System.out.println(game.getPlayers().getFirst().toString());
-//
-//        System.out.println(deck);
-//
-//        System.out.println("\n\nYOU DREW:\n" + deck.draw() + "\n");
+        game.play();
     }
 }

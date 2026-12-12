@@ -5,12 +5,17 @@ import ca.sheridancollege.project.Card;
 import ca.sheridancollege.project.GroupOfCards;
 import ca.sheridancollege.project.Player;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Hand extends GroupOfCards {
     private int score;
+    private Bet bet;
 
-    public Hand()
+    public Hand(Bet bet)
     {
         super(52);
+        this.bet = bet;
     }
 
     public void addCard(BjCard card) {
@@ -35,8 +40,18 @@ public class Hand extends GroupOfCards {
         return score;
     }
 
-    private void hit(BjCard card) {
-        this.addCard(card);
+    public Bet getBet() {
+        return bet;
+    }
+
+
+    public List<Hand> split() {
+        ArrayList<Hand> hands = new ArrayList<>();
+
+        hands.add(new Hand(bet.split()));
+        hands.add(new Hand(bet.split()));
+
+        return hands;
     }
 
     private void stand() {
@@ -48,6 +63,8 @@ public class Hand extends GroupOfCards {
         for (Card card : this.showCards()) {
             sb.append(card.toString());
         }
+        String score = "\n\tScore:  " + this.getScore() + "\n\n";
+        sb.append(score);
         return sb.toString();
     }
 }
