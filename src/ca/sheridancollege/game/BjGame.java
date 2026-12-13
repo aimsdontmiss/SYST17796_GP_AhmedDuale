@@ -13,15 +13,22 @@ public class BjGame extends Game {
     private BjPlayer player;
     private BjDealer dealer;
     private Deck deck = CardFactory.createDeck();
+    private boolean gameOver = false;
+    private boolean roundOver = false;
+    private Player winner;
 
     public BjGame(String givenName) {
         super(givenName);
 
         this.player = initPlayer();
-        super.setPlayers(new ArrayList<>(List.of(this.player)));
+        this.dealer = new BjDealer(deck);
+        super.setPlayers(new ArrayList<>(List.of(this.player, this.dealer)));
 
-        this.player.getHand().getFirst().addCard(deck.draw());
-        this.player.getHand().getFirst().addCard(deck.draw());
+        this.player.getHand().addCard(deck.draw());
+        this.player.getHand().addCard(deck.draw());
+
+        this.dealer.getHand().addCard(deck.draw());
+        this.dealer.getHand().addCard(deck.draw());
     }
 
     private BjPlayer initPlayer() {
@@ -36,39 +43,107 @@ public class BjGame extends Game {
         return new BjPlayer(playerName, bet, deck);
     }
 
-    public Player getDealer() {
-        return new BjDealer();
+    public BjDealer getDealer() {
+        return this.dealer;
     }
 
     public BjPlayer getPlayer() {
         return player;
     }
 
-    public int gameMenu() {
-
-
-        System.out.println("Please select an option: ");
-        System.out.println("1. Hit");
-        System.out.println("2. Stand");
-        System.out.println("3. Split");
-        System.out.println("4. Double Down");
-        System.out.println("5. Exit");
-        int choice = Integer.parseInt(JOptionPane.showInputDialog("Choose an option: "));
-
-        if (choice < 1 || choice >= 5) {
-            System.out.println("Invalid choice. Please try again.");
-            return gameMenu();
-        }
-        return choice;
+    public boolean isGameOver() {
+        return gameOver;
     }
+
+    public void setGameOver() {
+        this.gameOver = true;
+    }
+
+    public boolean isRoundOver() {
+        return roundOver;
+    }
+
+    public void setRoundOver() {
+        this.roundOver = true;
+    }
+
+//    public void scorecheck() {
+////        System.out.println(dealer.getHand());
+////        System.out.println(player.getHand());
+//
+//        if (this.player.getHand().isBust()) {
+//            this.winner = this.dealer;
+//        } else if (this.dealer.getHand().isBust()) {
+//            this.winner = this.player;
+//        } else {
+//            return;
+//        }
+//
+//        this.setRoundOver();
+//        System.out.println(
+//                String.format("%s WINS!!!", this.winner)
+//        );
+//
+//    }
+
+
+    public void scoreCheck() {
+
+        int playerScore = player.getHand().getScore();
+        int dealerScore = dealer.getHand().getScore();
+
+        dealer.getHand().toString();
+
+        if (player.getHand().isBust()) {
+            winner = dealer;
+        }
+        else if (dealer.getHand().isBust()) {
+            winner = player;
+        }
+        else if (playerScore > dealerScore) {
+            winner = player;
+        }
+        else if (dealerScore > playerScore) {
+            winner = dealer;
+        }
+        else {
+            winner = null;
+        }
+
+        setRoundOver();
+    }
+
 
     @Override
     public void play() {
-        this.getPlayer().play();
+
+        player.play();
+
+        // Check whether the player busted.
+        if (player.getHand().isBust()) {
+            scoreCheck();
+            declareWinner();
+            return;
+        }
+
+        // Player survived. Dealer now takes their turn.
+        dealer.play();
+
+        // Both turns are complete. Resolve the round.
+        scoreCheck();
+
+        declareWinner();
     }
 
     @Override
     public void declareWinner() {
+
+        if (winner == null) {
+            System.out.println("PUSH! It's a tie.");
+        }
+        else {
+            System.out.printf("%s WINS!!!%n", winner);
+        }
 
     }
 }

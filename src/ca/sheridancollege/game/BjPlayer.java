@@ -13,14 +13,14 @@ import java.util.List;
 public class BjPlayer extends Player {
     // If we are to let players split,
     // we will need to store multiple hands
-    private List<Hand> hand;
+    private Hand hand;
     private Deck deck;
 //    private Bet bet;
 
     public BjPlayer(String name, Bet bet, Deck deck) {
         super(name);
-        this.hand = new ArrayList<>();      // Here we are instantiating a new hand
-        this.hand.add(new Hand(bet));          // as a list (array in particular) containing a single new hand
+        this.hand = new Hand(bet);      // Here we are instantiating a new hand
+//        this.hand.add(new Hand(bet));          // as a list (array in particular) containing a single new hand
         this.deck = deck;
     }
 
@@ -42,57 +42,68 @@ public class BjPlayer extends Player {
     @Override
     public void play() {
 
-        Move move = gameMenu();
+        while (!hand.isStand() && !hand.isBust() && !hand.isBlackjack()) {
 
-        System.out.println("You chose: " + move);
-        switch (move) {
-            case Move.HIT:
-                // Request another card
-                hand.get(0).addCard(deck.draw());
-                hand.toString();
-                break;
+            Move move = gameMenu();
 
-            case Move.STAND:
-                // End this player's turn
-                break;
 
-            case Move.DOUBLE_DOWN:
-                // Double wager and draw one final card
-                hand.getFirst().getBet().doubleDown();
-                break;
+            System.out.println("You chose: " + move);
 
-            case Move.SPLIT:
-                // Split a pair into two hands
-                setHand(this.hand.getFirst().split());
-                break;
+            switch (move) {
 
-            case Move.QUIT:
-                System.exit(0);
-                break;
+                case Move.HIT:
+                    hand.addCard(deck.draw());
+//                    System.out.println(hand);
+                    break;
+
+                case Move.STAND:
+                    hand.stand();
+                    break;
+
+                case Move.QUIT:
+                    System.exit(0);
+                    break;
+            }
+
+//            System.out.println("Your current hand is: " + hand);
+
+            if (hand.isBust()) {
+                System.out.println("You busted!");
+            }
+
+            if (hand.isBlackjack()) {
+                System.out.println("You got Blackjack!");
+            }
+
+            if (hand.isStand()) {
+                return;
+            }
         }
+
+
     }
 
     public Bet getBet() {
-        return hand.get(0).getBet();
+        return hand.getBet();
     }
 
-    public List<Hand> getHand() {
+    public Hand getHand() {
         return hand;
     }
 
-    public void setHand(List<Hand> hand) {
+    public void setHand(Hand hand) {
         this.hand = hand;
     }
 
     public void hit(BjCard card) {
-        hand.getFirst().addCard(card);
+        hand.addCard(card);
     }
 
     public String toString() {
         String playerString = "";
-        playerString += "Player: " + this.getPlayerID() + "\n";
-        playerString += "Bet: " + this.getBet() + "\n";
-        playerString += "Hand: " + this.getHand() + "\n";
+        playerString += "Player:    " + this.getPlayerID() + "\n";
+        playerString += "Bet:       " + this.getBet() + "\n";
+        playerString += this.getHand();
         return playerString;
     }
 

@@ -24,6 +24,9 @@ public class Main {
         }
 
 
+//        while (game.isGameOver() == false) {
+//            game.play();
+//        }
         game.play();
     }
 }

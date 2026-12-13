@@ -39,6 +39,6 @@ public class BjCard extends Card {
 
     @Override
     public String toString() {
-        return "\n\n\tCard:    " + rank + " of " + suit + "\n" + "\tValue:   " + value + "\n";
+        return "\n\t" + rank + " of " + suit ;
     }
 }

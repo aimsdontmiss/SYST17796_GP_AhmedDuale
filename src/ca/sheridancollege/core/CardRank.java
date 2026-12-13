@@ -34,5 +34,9 @@ public enum CardRank {
         return value;
     }
 
+    public int getAltValue() {
+        return altValue;
+    }
+
 }
 

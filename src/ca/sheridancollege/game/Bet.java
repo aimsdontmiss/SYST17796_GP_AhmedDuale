@@ -20,6 +20,6 @@ public record Bet(double amount) {
 
     @Override
     public String toString() {
-        return "$" + amount;
+        return String.format("$%.2f", amount);
     }
 }
